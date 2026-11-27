@@ -1,0 +1,154 @@
+/* ---- Efecto "liquid glass": los valores viven en index.css (--glass-*) ---- */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 430px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--glass-bg); /* vidrio blanco: el color lo ponen las manchas de atrás */
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Brillo del vidrio */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-shine);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* El slider llena la tarjeta (y pone el padding) para que las capturas
+   la cubran de borde a borde */
+.slider {
+  flex: 1;
+  align-self: stretch;
+}
+
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  background-color: rgba(253, 228, 216, 0.8); /* --color-primary-soft translúcido */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden; /* el logo toma las esquinas redondeadas del recuadro */
+}
+
+/* Logo + nombre del cliente. El padding derecho deja lugar al contador del slider. */
+.empresa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: 56px;
+}
+
+/* En Inter (la del cuerpo): Gilda Display no tiene negrita */
+.cliente {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-normal);
+}
+
+/* El logo del cliente llena todo el recuadro */
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.titulo {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.descripcion {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+/* Lista sin viñetas: son etiquetas, pero semánticamente siguen siendo una lista */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Las etiquetas también se vuelven vidrio, pero más opacas: el texto es chico */
+.tags > li {
+  border-color: var(--glass-tag-border);
+  background-color: var(--glass-tag-bg);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Sin soporte de blur, o si el usuario pidió menos transparencia: tarjeta sólida */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* En mobile va una tarjeta por fila: no hace falta igualar alturas */
+@media (max-width: 900px) {
+  .card {
+    min-height: 0;
+  }
+}

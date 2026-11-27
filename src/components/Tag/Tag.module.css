@@ -1,0 +1,19 @@
+.tag {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tecnologia {
+  padding: 7px 11px;
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.especialidad {
+  padding: 9px 14px;
+  font-size: var(--text-sm);
+}

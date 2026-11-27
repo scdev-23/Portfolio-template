@@ -1,0 +1,351 @@
+/* Mismo lenguaje visual que StackSlider (flechas de vidrio, barras, contador).
+   Ocupa todo el recuadro que lo contiene: las imágenes lo cubren de borde a borde. */
+.slider {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: inherit;
+  /* El swipe horizontal lo manejamos nosotros; el scroll vertical sigue andando */
+  touch-action: pan-y;
+}
+
+/* Sobre una foto los controles pasan a claros, como la variante con foto de Sobre mí */
+.slider[data-foto='true'] {
+  --color-primary: var(--color-primary-light);
+  --color-text-subtle: rgba(255, 255, 255, 0.85);
+  --glass-tag-bg: rgba(255, 255, 255, 0.15);
+  --glass-tag-border: rgba(255, 255, 255, 0.3);
+  --slider-track: rgba(255, 255, 255, 0.25);
+}
+
+/* Oscurece arriba y abajo, donde van el contador y los controles */
+.slider[data-foto='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 26, 0.35) 0%,
+    rgba(17, 19, 26, 0) 25%,
+    rgba(17, 19, 26, 0) 60%,
+    rgba(17, 19, 26, 0.75) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Primera slide: el contenido ---- */
+.portada {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Se oculta recién cuando la imagen terminó de aparecer encima */
+.portada[data-activo='false'] {
+  visibility: hidden;
+  transition: visibility 0s 400ms;
+}
+
+/* ---- Imágenes: el marco cubre todo el recuadro ---- */
+.foto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--color-surface-dark);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.foto[data-activo='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Toda la foto es el botón que la amplía */
+.ampliar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.ampliar:focus-visible {
+  outline: 2px solid var(--color-on-dark);
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+/* Llena el recuadro. Las capturas son pantallas anchas: se ancla a la izquierda,
+   donde suelen estar el título y lo principal de la pantalla. */
+.imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  user-select: none;
+}
+
+/* ---- Título sobre las imágenes: a la izquierda del contador ---- */
+.titulo {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-3);
+  left: var(--space-4);
+  right: calc(var(--space-4) + 56px); /* deja lugar al contador */
+  overflow: hidden;
+  color: var(--color-on-dark);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  animation: aparecer 400ms ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Contador ---- */
+.counter {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  right: var(--space-4);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Controles: flechas a los costados de los segmentos ---- */
+.controles {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.flecha {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--glass-tag-border);
+  border-radius: 50%;
+  background-color: var(--glass-tag-bg);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.flecha:hover {
+  transform: scale(1.08);
+}
+
+.flecha:active {
+  transform: scale(0.95);
+}
+
+/* ---- Segmentos de progreso ---- */
+.segments {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+/* El botón es más alto que la barra para que sea fácil de clickear */
+.segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--slider-track, rgba(240, 82, 31, 0.18));
+  transition: background-color 300ms ease;
+}
+
+/* Sin autoplay: las barras hasta la actual quedan llenas */
+.fill[data-lleno='true'] {
+  background-color: var(--color-primary);
+}
+
+/* Última imagen: la barra se llena de a poco y al terminar vuelve a la portada.
+   Misma técnica que StackSlider: una capa de relleno sobre el color del riel. */
+.fill[data-volviendo='true'] {
+  background-color: var(--slider-track, rgba(240, 82, 31, 0.18));
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: 0% 100%;
+  animation: llenar 5s linear forwards;
+}
+
+@keyframes llenar {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* No vuelve mientras se mira la imagen ampliada o se navega con el teclado */
+.slider:has(.visor[open]) .fill,
+.slider:has(:focus-visible) .fill {
+  animation-play-state: paused;
+}
+
+.flecha:focus-visible,
+.segment:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.segment:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Visor: imagen ampliada a pantalla completa ---- */
+/* Mientras está abierto, la página de atrás no scrollea */
+:global(html):has(.visor[open]) {
+  overflow: hidden;
+}
+
+/* Ocupa toda la pantalla: tocar en el espacio vacío lo cierra */
+.visor {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--color-on-dark);
+  /* Los controles del visor son siempre claros: van sobre fondo oscuro */
+  --color-primary: var(--color-on-dark);
+  --glass-tag-bg: rgba(255, 255, 255, 0.15);
+  --glass-tag-border: rgba(255, 255, 255, 0.3);
+}
+
+.visor[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  animation: aparecer 200ms ease-out;
+}
+
+.visor::backdrop {
+  background-color: rgba(17, 19, 26, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.visorBarra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(1200px, 100%);
+}
+
+.visorTitulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: var(--leading-normal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visorContador {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.visorImagen {
+  max-width: min(1200px, 100%);
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  animation: aparecer 250ms ease-out;
+}
+
+/* Flechas a los costados de la pantalla, más grandes que las de la tarjeta */
+.visorFlecha {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  font-size: 1.5rem;
+}
+
+.visorAnterior {
+  left: var(--space-2);
+}
+
+.visorSiguiente {
+  right: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visor[open],
+  .visorImagen {
+    animation: none;
+  }
+
+  .foto,
+  .fill,
+  .flecha {
+    transition: none;
+  }
+
+  .portada[data-activo='false'] {
+    transition: none;
+  }
+
+  .titulo {
+    animation: none;
+  }
+
+  /* Sin animación no vuelve sola: se usa la flecha › */
+  .fill[data-volviendo='true'] {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}

@@ -1,0 +1,185 @@
+.footer {
+  padding-bottom: var(--space-6); /* 48px */
+  background-color: var(--color-surface-dark);
+}
+
+/* Dos paneles: marca (1/3) y enlaces (2/3), como en el diseño */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-3);
+}
+
+/* ---- Panel izquierdo: marca + redes ---- */
+.marca {
+  container-type: inline-size; /* el Brand grande se mide contra este ancho */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  color: var(--color-on-dark);
+  /* Degradado que se aclara hacia abajo */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+}
+
+.contacto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.saludo {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.redes {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.red {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-on-dark);
+  color: var(--color-surface-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.red svg {
+  width: 22px;
+  height: 22px;
+}
+
+.red:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---- Panel derecho: columnas de enlaces + copyright ---- */
+.panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.marcaAgua {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  width: 220px;
+  height: 220px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* El contenido va por encima de la marca de agua */
+.columnas,
+.base {
+  position: relative;
+}
+
+.columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tituloColumna {
+  font-family: var(--font-serif);
+  color: var(--color-on-dark);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enlace {
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.enlace:hover {
+  color: var(--color-primary-light);
+}
+
+.base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-dark);
+  color: var(--color-on-dark-subtle);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.base strong {
+  color: var(--color-on-dark-muted);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .marca,
+  .panel {
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .marcaAgua {
+    top: auto;
+    right: calc(var(--space-6) * -1);
+    bottom: var(--space-6);
+    width: 200px;
+    height: 200px;
+  }
+
+  .base {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

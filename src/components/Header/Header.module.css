@@ -1,0 +1,46 @@
+/* Mismo gris del panel de marca del Footer: blanco translúcido sobre el negro,
+   en vez del negro puro */
+.header {
+  background-color: var(--color-surface-dark);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+}
+
+/* color: lo hereda el nombre de la marca (Brand lo toma con inherit) */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: var(--header-height);
+  color: var(--color-on-dark);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.link {
+  color: var(--color-on-dark);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* Ya son blancos: el hover usa el naranja claro, como los enlaces del Footer */
+.link:hover {
+  color: var(--color-primary-light);
+}
+
+@media (max-width: 640px) {
+  .bar,
+  .nav {
+    gap: var(--space-2);
+  }
+}

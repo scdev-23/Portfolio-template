@@ -1,0 +1,112 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding-inline: 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* Al pasar el mouse se levanta; al hacer click se hunde */
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+  transition-duration: 0.05s;
+}
+
+/* ---- Primario: naranja sólido con brillo de vidrio ----
+   El fondo sigue opaco para que el texto blanco mantenga el contraste;
+   el brillo se apaga antes de llegar a la mitad, donde va el texto. */
+.primario {
+  border-color: rgba(255, 255, 255, 0.25);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 50%),
+    var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),   /* filo de luz arriba */
+    inset 0 -1px 0 rgba(17, 19, 26, 0.15),     /* canto de abajo */
+    0 8px 20px -6px rgba(240, 82, 31, 0.55);   /* resplandor naranja */
+}
+
+.primario:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(17, 19, 26, 0.15),
+    0 14px 28px -8px rgba(240, 82, 31, 0.6);
+}
+
+.primario:active {
+  filter: brightness(0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 10px -4px rgba(240, 82, 31, 0.5);
+}
+
+/* ---- Secundario: vidrio, con los tokens --glass-* de index.css ---- */
+.secundario {
+  border-color: var(--glass-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+    var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(23, 26, 36, 0.06),          /* contorno: el borde blanco no se ve sobre fondo claro */
+    0 1px 2px rgba(23, 26, 36, 0.05),
+    0 8px 20px -8px rgba(23, 26, 36, 0.15);
+}
+
+.secundario:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(23, 26, 36, 0.06),
+    0 2px 4px rgba(23, 26, 36, 0.05),
+    0 14px 28px -10px rgba(23, 26, 36, 0.2);
+}
+
+.secundario:active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(23, 26, 36, 0.06),
+    0 2px 6px -2px rgba(23, 26, 36, 0.15);
+}
+
+/* Sin blur o con menos transparencia pedida: fondo sólido */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .secundario {
+    background-color: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .secundario {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+}

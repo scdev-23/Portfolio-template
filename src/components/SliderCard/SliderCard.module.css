@@ -1,0 +1,145 @@
+/* El ancho lo decide quien lo usa (className); acá solo el recuadro */
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fondo decorativo: tonos cálidos de la marca, muy difuminados */
+.fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mancha {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+.coral {
+  top: -10%;
+  right: -25%;
+  background-color: #f0521f;
+}
+
+.amarillo {
+  top: 35%;
+  left: -30%;
+  background-color: #ffd27a;
+}
+
+.durazno {
+  bottom: -12%;
+  right: -10%;
+  background-color: #ffb894;
+}
+
+/* Vidrio blanco: el color lo ponen las manchas de atrás.
+   Borde, blur, sombra y brillo salen de los tokens --glass-* de index.css. */
+.visual {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-shine);
+  pointer-events: none;
+}
+
+/* Sobresale del contenedor a propósito; el overflow lo recorta */
+.atom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+}
+
+/* ---- Variante con foto ---- */
+/* Los colores del slider salen de tokens: se redefinen acá para texto claro */
+.conFoto {
+  --color-primary: var(--color-primary-light);
+  --color-text: var(--color-on-dark);
+  --color-text-muted: rgba(255, 255, 255, 0.85);
+  --color-text-subtle: rgba(255, 255, 255, 0.7);
+  --glass-tag-bg: rgba(255, 255, 255, 0.15);
+  --glass-tag-border: rgba(255, 255, 255, 0.3);
+  --slider-track: rgba(255, 255, 255, 0.25);
+  /* Texto abajo y más chico: la cara queda libre arriba */
+  --slide-align: flex-end;
+  --slide-nombre-size: 0.8125rem;
+  --slide-descripcion-size: 0.6125rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  background-color: var(--color-surface-dark);
+  /* Siempre vertical, como la foto: si no, en tablet (ancho y bajo) se recortaba
+     casi toda. En escritorio da ~254×356, casi lo mismo que el min-height. */
+  aspect-ratio: 5 / 7;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Llena el marco; si recorta arriba y abajo, recorta abajo (donde va el texto)
+     para que se vean la cara y el pelo */
+  object-position: center 10%;
+}
+
+/* Oscurece solo la parte de abajo, donde va el texto: la foto se ve limpia arriba */
+.conFoto::before {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 26, 0) 0%,
+    rgba(17, 19, 26, 0.1) 40%,
+    rgba(17, 19, 26, 0.85) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .visual {
+    min-height: 280px;
+  }
+}
+
+/* Sin soporte de blur, o si el usuario pidió menos transparencia: recuadro sólido */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .visual {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .visual:not(.conFoto) {
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

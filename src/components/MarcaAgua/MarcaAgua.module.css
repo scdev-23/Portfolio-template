@@ -1,0 +1,17 @@
+/* Base común: cada sección pone dónde va y de qué tamaño */
+.marcaAgua {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  max-width: none; /* que el reset de img no la achique */
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .marcaAgua {
+    width: 240px;
+    height: 240px;
+  }
+}

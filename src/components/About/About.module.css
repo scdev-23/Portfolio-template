@@ -1,0 +1,91 @@
+/* Fondo blanco: alterna con el gris del Hero y de Proyectos */
+.section {
+  position: relative;
+  overflow: hidden; /* la marca de agua se sale del borde */
+  padding-block: var(--section-padding);
+  background-color: var(--color-surface);
+}
+
+/* Marca de agua abajo a la izquierda, en el hueco que deja el título.
+   Lado opuesto al Hero y a Proyectos, para que no se repita */
+.marcaAgua {
+  left: -80px;
+  bottom: -60px;
+}
+
+.contenido {
+  position: relative;
+}
+
+/* 320px de encabezado + 80px de gap + 848px de resumen = 1248px del diseño */
+.inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 5rem;
+}
+
+.encabezado {
+  flex: 0 0 320px;
+  min-width: 0;
+}
+
+.resumen {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.intro {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Mismo ancho que el recuadro del Hero */
+.tarjeta {
+  flex: 0 0 254px;
+}
+
+.texto {
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+}
+
+.especialidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .encabezado {
+    flex: initial;
+  }
+}
+
+/* El texto necesita aire antes que la tarjeta: se apilan antes que el resto */
+@media (max-width: 1200px) {
+  .resumen {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tarjeta {
+    flex: initial;
+    width: 100%;
+    max-width: 360px;
+  }
+}

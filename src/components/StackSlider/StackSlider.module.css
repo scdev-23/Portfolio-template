@@ -1,0 +1,189 @@
+.slider {
+  position: relative; /* por encima del átomo del Hero */
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---- Encabezado ---- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.counter {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Slide ---- */
+.slides {
+  flex: 1;
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: var(--slide-align, center);
+  gap: var(--space-2);
+  visibility: hidden;
+}
+
+/* Al volverse activo se le aplica la animación, así que se repite en cada cambio */
+.slide[data-activo='true'] {
+  visibility: visible;
+  animation: entrar 500ms ease-out;
+}
+
+.nombre {
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: var(--slide-nombre-size, var(--text-xl));
+  line-height: var(--leading-normal);
+}
+
+.descripcion {
+  color: var(--color-text-muted);
+  font-size: var(--slide-descripcion-size, var(--text-sm));
+  line-height: var(--leading-relaxed);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Etiquetas de vidrio, como en las tarjetas de proyecto */
+.tags > li {
+  border-color: var(--glass-tag-border);
+  background-color: var(--glass-tag-bg);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---- Controles: flechas a los costados de los segmentos ---- */
+.controles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.flecha {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--glass-tag-border);
+  border-radius: 50%;
+  background-color: var(--glass-tag-bg);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.flecha:hover {
+  transform: scale(1.08);
+}
+
+.flecha:active {
+  transform: scale(0.95);
+}
+
+/* ---- Segmentos de progreso ---- */
+.segments {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+/* El botón es más alto que la barra para que sea fácil de clickear */
+.segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  /* Una sola capa de imagen (el relleno) sobre el color del riel: con dos capas
+     background-size no se interpola y la barra saltaba de vacía a llena */
+  background-color: var(--slider-track, rgba(240, 82, 31, 0.18));
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: 0% 100%;
+}
+
+.done {
+  background-size: 100% 100%;
+}
+
+.fill[data-activo='true'] {
+  animation: llenar 5s linear forwards;
+}
+
+@keyframes llenar {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Se pausa mientras se navega con el teclado. Con el mouse no: después de
+   usar las flechas el mouse queda encima y la barra parecía no llenarse. */
+.slider:has(:focus-visible) .fill {
+  animation-play-state: paused;
+}
+
+/* Sin animaciones si el sistema lo pide: se cambia con las flechas y
+   la barra del slide actual se muestra llena */
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-activo='true'],
+  .fill[data-activo='true'] {
+    animation: none;
+  }
+
+  .fill[data-activo='true'] {
+    background-size: 100% 100%;
+  }
+}

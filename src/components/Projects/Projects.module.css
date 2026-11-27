@@ -1,0 +1,101 @@
+.section {
+  position: relative;
+  overflow: hidden; /* las manchas se salen del borde: que no generen scroll */
+  padding-block: var(--section-padding);
+  background-color: var(--color-bg);
+}
+
+/* ---- Fondo decorativo: tonos cálidos de la marca, muy difuminados ---- */
+.fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mancha {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+
+.amarillo {
+  top: 28%;
+  left: -6%;
+  background-color: #ffd27a;
+}
+
+.naranja {
+  top: 20%;
+  left: 55%;
+  background-color: #ff8a5c;
+}
+
+.durazno {
+  top: 58%;
+  left: 22%;
+  background-color: #ffb894;
+}
+
+.coral {
+  top: 62%;
+  right: -8%;
+  background-color: #f0521f;
+}
+
+/* Logo grande y tenue abajo a la derecha: ocupa el hueco que deja la grilla */
+.marcaAgua {
+  position: absolute;
+  right: 6%;
+  bottom: 8%;
+}
+
+/* El contenido va por encima de las manchas */
+.contenido {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.contador {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A 1248px entran 3 columnas de 402.67px, igual que el diseño.
+   Más angosto, el auto-fit las baja solo. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .mancha {
+    width: 280px;
+    height: 280px;
+    filter: blur(70px);
+  }
+
+  .marcaAgua {
+    right: -60px;
+    bottom: 4%;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
